@@ -16,6 +16,7 @@ import {
   CATEGORIES,
   DRAMAS,
   FEATURED,
+  buildDramaDetail,
   PAGE_SIZE,
   RANKS,
   SCOPES,
@@ -165,7 +166,6 @@ export async function fetchSeriesList({
  */
 export async function fetchDramaDetail(id) {
   const res = await getJson(`/api/drama/${id}`)
-  const { buildDramaDetail } = await import('../data/dramas')
   const local = buildDramaDetail(id)
   if (!local) return { ok: false, msg: '未寻得此卷，许是被谁抽走了。', data: null }
   if (res.ok && res.data) {

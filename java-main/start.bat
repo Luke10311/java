@@ -94,6 +94,19 @@ for /f "delims=" %%J in ('dir /b /o-d "%BACKEND%\target\*.jar" 2^>nul') do (
     if not defined JARFILE set "JARFILE=%%~nxJ"
 )
 
+rem ---------- 校验已有 jar 是不是可执行的 fat jar ----------
+rem 坑：IDEA 的 Build Artifacts / 单独跑 mvn jar:jar 会打出只有几十 KB 的薄 jar，
+rem 它没有 Main-Class，java -jar 会报"jar中没有主清单属性"（本项目踩过，54KB）。
+rem 正常 Spring Boot 可执行 jar 把依赖都打进 BOOT-INF，体积远大于 1MB，
+rem 所以用体积做快速判断：过小就当无效，删掉重建，别让它一直卡在这里。
+set "JARSIZE=0"
+if defined JARFILE for %%F in ("%BACKEND%\target\%JARFILE%") do set "JARSIZE=%%~zF"
+if defined JARFILE if !JARSIZE! LSS 1048576 (
+    echo         [提示] 发现疑似无效 jar ^(%JARFILE%，仅 !JARSIZE! 字节^)，将重新构建。
+    del "%BACKEND%\target\%JARFILE%" >nul 2>&1
+    set "JARFILE="
+)
+
 if defined JARFILE (
     echo         已有 %JARFILE%，跳过构建。
 ) else (
@@ -278,8 +291,8 @@ echo.
 echo   ============================================================
 echo     启动完成
 echo   ------------------------------------------------------------
-echo     后端  http://127.0.0.1:8080  ^(局域网 http://192.168.68.58:8080^)
-echo     前端  http://127.0.0.1:5173  ^(局域网 http://192.168.68.58:5173^)
+echo     后端  http://127.0.0.1:8080  ^(局域网 http://192.168.68.56:8080^)
+echo     前端  http://127.0.0.1:5173  ^(局域网 http://192.168.68.56:5173^)
 echo     账号  shenbu_test  /  123456
 echo   ------------------------------------------------------------
 echo     要停止请双击  stop.bat

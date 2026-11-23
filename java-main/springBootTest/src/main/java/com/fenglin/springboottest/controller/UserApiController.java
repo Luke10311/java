@@ -72,7 +72,7 @@ public class UserApiController {
         }
         String username = jwtUtil.parseUsername(token);
         if (username == null) {
-            throw new BizException("令牌失效或已过期，请重新登城。");
+            throw new BizException("令牌失效或已过期，请重新登录。");
         }
 
         Map<String, Object> data = new HashMap<>();
