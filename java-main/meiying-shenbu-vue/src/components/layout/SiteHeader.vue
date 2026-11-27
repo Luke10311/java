@@ -104,7 +104,6 @@ const MENUS = [
   { key: 'series', label: '剧集', path: '/series' },
   { key: 'case', label: '案卷', path: '/cases' },
   { key: 'relations', label: '人物关系', path: '/relations' },
-  { key: 'games', label: '小游戏', path: '/games' },
   { key: 'likes', label: '我的喜欢', path: '/likes' },
   { key: 'member', label: '探案会员中心', path: '/member' },
   { key: 'rank', label: '悬案榜', path: '/rank' },
