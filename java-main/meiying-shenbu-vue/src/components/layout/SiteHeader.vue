@@ -11,20 +11,49 @@
         </span>
       </a>
 
-      <!-- 主导航 -->
-      <nav class="menu">
-        <a
-          v-for="item in MENUS"
-          :key="item.key"
-          href="javascript:;"
-          class="menu-item"
-          :class="{ active: item.key === current }"
-          @click="go(item)"
+      <!-- 主导航：菜单项多时能横向滚动 / 拖拽，两侧箭头可点到被遮住的项 -->
+      <div class="menu-wrap">
+        <button
+          v-if="canLeft"
+          class="menu-arrow left"
+          type="button"
+          aria-label="向左查看更多菜单"
+          @click="scrollMenu(-1)"
+        >‹</button>
+
+        <nav
+          ref="menuEl"
+          class="menu"
+          :class="{ dragging }"
+          @wheel="onWheel"
+          @scroll="updateArrows"
+          @pointerdown="onPointerDown"
+          @pointermove="onPointerMove"
+          @pointerup="onPointerUp"
+          @pointercancel="onPointerUp"
+          @pointerleave="onPointerUp"
         >
-          {{ item.label }}
-          <i class="bar"></i>
-        </a>
-      </nav>
+          <a
+            v-for="item in MENUS"
+            :key="item.key"
+            href="javascript:;"
+            class="menu-item"
+            :class="{ active: item.key === current }"
+            @click="go(item)"
+          >
+            {{ item.label }}
+            <i class="bar"></i>
+          </a>
+        </nav>
+
+        <button
+          v-if="canRight"
+          class="menu-arrow right"
+          type="button"
+          aria-label="向右查看更多菜单"
+          @click="scrollMenu(1)"
+        >›</button>
+      </div>
 
       <!-- 右侧：搜索入口 + 后台入口 + 登录态 -->
       <div class="side">
@@ -51,7 +80,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { logout, shell } from '../../store/shell'
 
@@ -74,13 +103,89 @@ const MENUS = [
   { key: 'home', label: '首页', path: '/' },
   { key: 'series', label: '剧集', path: '/series' },
   { key: 'case', label: '案卷', path: '/cases' },
+  { key: 'relations', label: '人物关系', path: '/relations' },
+  { key: 'games', label: '小游戏', path: '/games' },
   { key: 'likes', label: '我的喜欢', path: '/likes' },
   { key: 'member', label: '探案会员中心', path: '/member' },
   { key: 'rank', label: '悬案榜', path: '/rank' },
   { key: 'about', label: '关于', path: '/about' }
 ]
 
+/* ── 导航横向滚动：滚轮 / 箭头 / 拖拽都能翻到被遮住的菜单 ── */
+const menuEl = ref(null)
+const canLeft = ref(false)
+const canRight = ref(false)
+const dragging = ref(false)
+let dragStartX = 0
+let dragStartScroll = 0
+let dragMoved = false
+let resizeObserver = null
+
+/** 根据当前滚动位置更新左右箭头显示状态 */
+function updateArrows() {
+  const el = menuEl.value
+  if (!el) return
+  canLeft.value = el.scrollLeft > 2
+  canRight.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 2
+}
+
+/** 垂直滚轮映射为菜单横向滚动；到两端时把滚动交还给页面 */
+function onWheel(e) {
+  const el = menuEl.value
+  if (!el) return
+  const max = el.scrollWidth - el.clientWidth
+  if (max <= 0) return
+  const delta = e.deltaY !== 0 ? e.deltaY : e.deltaX
+  if ((delta < 0 && el.scrollLeft <= 0) || (delta > 0 && el.scrollLeft >= max - 1)) return
+  e.preventDefault()
+  el.scrollLeft += delta
+}
+
+/** 点击左右箭头平滑滚动一屏 */
+function scrollMenu(dir) {
+  const el = menuEl.value
+  if (!el) return
+  el.scrollBy({ left: dir * Math.max(220, el.clientWidth * 0.75), behavior: 'smooth' })
+}
+
+/* 按住拖拽滑动 */
+function onPointerDown(e) {
+  if (e.button !== 0 || !menuEl.value) return
+  dragging.value = true
+  dragMoved = false
+  dragStartX = e.clientX
+  dragStartScroll = menuEl.value.scrollLeft
+}
+function onPointerMove(e) {
+  if (!dragging.value || !menuEl.value) return
+  const dx = e.clientX - dragStartX
+  if (Math.abs(dx) > 4) dragMoved = true
+  menuEl.value.scrollLeft = dragStartScroll - dx
+}
+function onPointerUp() {
+  dragging.value = false
+}
+
+onMounted(() => {
+  nextTick(updateArrows)
+  window.addEventListener('resize', updateArrows)
+  if (menuEl.value && typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(updateArrows)
+    resizeObserver.observe(menuEl.value)
+    Array.from(menuEl.value.children).forEach((child) => resizeObserver.observe(child))
+  }
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', updateArrows)
+  resizeObserver?.disconnect()
+})
+
 function go(item) {
+  // 拖拽过程中抬起鼠标会触发 click，这里吞掉，避免误跳转
+  if (dragMoved) {
+    dragMoved = false
+    return
+  }
   if (route.path === item.path) {
     // 已经在目标页，再点一次就当"回到顶部"
     document.querySelector('.scroller, .home')?.scrollTo({ top: 0, behavior: 'smooth' })
@@ -156,16 +261,60 @@ function go(item) {
 }
 
 /* 主导航 */
+.menu-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
 .menu {
   display: flex;
   align-items: center;
   gap: 4px;
-  flex: 1;
+  width: 100%;
   min-width: 0;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
 }
 .menu::-webkit-scrollbar { display: none; }
+.menu.dragging { cursor: grabbing; user-select: none; }
+
+/* 溢出时两侧的翻页箭头，点一下滚动一屏 */
+.menu-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 28px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--gold);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: color 0.25s, opacity 0.25s;
+}
+.menu-arrow.left {
+  left: -10px;
+  background: linear-gradient(90deg, rgba(7, 9, 15, 0.96) 45%, rgba(7, 9, 15, 0));
+  border-radius: 6px 0 0 6px;
+}
+.menu-arrow.right {
+  right: -10px;
+  background: linear-gradient(270deg, rgba(7, 9, 15, 0.96) 45%, rgba(7, 9, 15, 0));
+  border-radius: 0 6px 6px 0;
+}
+.menu-arrow:hover { color: #fff; opacity: 1; }
 
 .menu-item {
   position: relative;
@@ -175,6 +324,9 @@ function go(item) {
   color: rgba(232, 226, 212, 0.62);
   text-decoration: none;
   white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
   transition: color 0.28s;
 }
 .menu-item:hover { color: var(--paper); }

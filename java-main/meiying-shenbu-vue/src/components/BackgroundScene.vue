@@ -1,7 +1,13 @@
 <template>
   <!-- 背景氛围层 -->
   <div class="scene">
-    <div class="moon"></div>
+    <!-- 图片背景：非默认主题时铺一层古风夜景；原背景下这一层不渲染 -->
+    <template v-if="!isOriginalBg">
+      <div class="photo" :style="{ backgroundImage: `url(${currentBackground.image})` }"></div>
+      <div class="photo-veil"></div>
+    </template>
+
+    <div v-if="isOriginalBg" class="moon"></div>
     <!-- 灯笼悬在左上角，与登录卡片错开；首页顶部有导航栏，用 show-lantern 关掉 -->
     <div class="lantern" v-if="showLantern">
       <div class="rope"></div>
@@ -10,7 +16,7 @@
     </div>
     <div class="mist"></div>
     <div class="mist m2"></div>
-    <svg class="mountains" viewBox="0 0 1440 300" preserveAspectRatio="none">
+    <svg v-if="isOriginalBg" class="mountains" viewBox="0 0 1440 300" preserveAspectRatio="none">
       <path d="M0,300 L0,190 Q120,120 240,170 T480,150 Q560,130 640,175 T900,160 Q1010,110 1120,175 T1380,150 L1440,180 L1440,300 Z" fill="#0e1626" opacity="0.9"/>
       <path d="M0,300 L0,240 Q180,180 360,230 T720,225 Q860,200 1000,240 T1360,230 L1440,250 L1440,300 Z" fill="#0a0f1b"/>
     </svg>
@@ -24,6 +30,8 @@
 </template>
 
 <script setup>
+import { currentBackground, isOriginalBg } from '../store/background'
+
 defineProps({
   // 首页等带顶部导航栏的页面可以关掉灯笼，避免与品牌区重叠
   showLantern: { type: Boolean, default: true }
@@ -51,6 +59,28 @@ const fireflies = Array.from({ length: 22 }, () => {
   inset: 0;
   pointer-events: none;
   z-index: 0;
+}
+
+/* 图片背景层：整屏铺底，缓慢放大；上面压一层暗纱保证文字可读 */
+.photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: photoDrift 36s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes photoDrift {
+  from { transform: scale(1.02); }
+  to   { transform: scale(1.09); }
+}
+.photo-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 9, 15, 0.72) 0%, rgba(7, 9, 15, 0.42) 34%, rgba(7, 9, 15, 0.5) 62%, rgba(7, 9, 15, 0.92) 100%),
+    radial-gradient(90% 70% at 50% 46%, transparent 38%, rgba(7, 9, 15, 0.5) 100%);
 }
 
 /* 满月 */

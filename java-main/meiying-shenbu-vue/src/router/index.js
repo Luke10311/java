@@ -9,6 +9,8 @@ import MemberCenterView from '../views/MemberCenterView.vue'
 import LikesView from '../views/LikesView.vue'
 import RankView from '../views/RankView.vue'
 import AboutView from '../views/AboutView.vue'
+import RelationsView from '../views/RelationsView.vue'
+import GamesView from '../views/GamesView.vue'
 import AdminLoginView from '../views/AdminLoginView.vue'
 import AdminView from '../views/AdminView.vue'
 import { isAdminLoggedIn } from '../store/admin'
@@ -87,6 +89,18 @@ const routes = [
     name: 'about',
     component: AboutView,
     meta: { title: '魅影神捕 · 关于', nav: 'about' }
+  },
+  {
+    path: '/relations',
+    name: 'relations',
+    component: RelationsView,
+    meta: { title: '魅影神捕 · 人物关系图谱', nav: 'relations' }
+  },
+  {
+    path: '/games',
+    name: 'games',
+    component: GamesView,
+    meta: { title: '魅影神捕 · 消遣小游戏厅', nav: 'games' }
   },
   {
     path: '/login',

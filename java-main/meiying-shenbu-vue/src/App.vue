@@ -1,12 +1,15 @@
 <template>
-  <!-- 应用外壳：只负责路由出口和全局提示条 -->
+  <!-- 应用外壳：路由出口 + 全局换背景入口 + 全局提示条 -->
   <router-view />
+
+  <BackgroundSwitcher />
 
   <div class="toast" :class="{ show: shell.toastShow }">{{ shell.toastMsg }}</div>
 </template>
 
 <script setup>
 import { onMounted } from 'vue'
+import BackgroundSwitcher from './components/BackgroundSwitcher.vue'
 import { restoreSession, shell, showToast } from './store/shell'
 
 // 打开/刷新页面时，用已存的 token 向后端换回登录态

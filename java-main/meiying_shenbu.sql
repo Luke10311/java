@@ -11,7 +11,7 @@
  Target Server Version : 80039 (8.0.39)
  File Encoding         : 65001
 
- Date: 20/11/2026 16:36:54
+ Date: 27/11/2026 16:41:49
 */
 
 SET NAMES utf8mb4;
@@ -236,7 +236,7 @@ CREATE TABLE `team_answer`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_room_user_q`(`room_code` ASC, `username` ASC, `q_index` ASC) USING BTREE,
   INDEX `fk_answer_room`(`room_code` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-推理作答表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-推理作答表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_answer
@@ -256,7 +256,7 @@ CREATE TABLE `team_clue_found`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_room_clue`(`room_code` ASC, `clue_key` ASC) USING BTREE,
   INDEX `fk_found_room`(`room_code` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-线索发现表(全队共享,首得者得分)' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-线索发现表(全队共享,首得者得分)' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_clue_found
@@ -274,7 +274,7 @@ CREATE TABLE `team_game_log`  (
   `ts` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发生时间',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `fk_log_room`(`room_code` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-探案日志表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-探案日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_game_log
@@ -293,7 +293,7 @@ CREATE TABLE `team_member`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_room_user`(`room_code` ASC, `username` ASC) USING BTREE,
   INDEX `fk_member_room`(`room_code` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-成员表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-成员表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_member
@@ -320,7 +320,7 @@ CREATE TABLE `team_quest`  (
   `scene_count` int NOT NULL DEFAULT 0 COMMENT '勘查场景数',
   `question_count` int NOT NULL DEFAULT 0 COMMENT '推理题数',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-剧本主表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-剧本主表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_quest
@@ -346,7 +346,7 @@ CREATE TABLE `team_quest_clue`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_quest_clue`(`quest_id` ASC, `clue_key` ASC) USING BTREE,
   INDEX `fk_clue_quest`(`quest_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 28 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-线索点表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 28 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-线索点表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_quest_clue
@@ -395,7 +395,7 @@ CREATE TABLE `team_quest_question`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_quest_question`(`quest_id` ASC, `q_index` ASC) USING BTREE,
   INDEX `fk_question_quest`(`quest_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-推理题表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-推理题表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_quest_question
@@ -424,7 +424,7 @@ CREATE TABLE `team_quest_scene`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_quest_scene`(`quest_id` ASC, `scene_key` ASC) USING BTREE,
   INDEX `fk_scene_quest`(`quest_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-勘查场景表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-勘查场景表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_quest_scene
@@ -456,7 +456,7 @@ CREATE TABLE `team_quest_suspect`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_quest_suspect`(`quest_id` ASC, `suspect_key` ASC) USING BTREE,
   INDEX `fk_suspect_quest`(`quest_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-嫌疑人表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-嫌疑人表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_quest_suspect
@@ -491,7 +491,7 @@ CREATE TABLE `team_room`  (
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_room_code`(`room_code` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-房间表(五阶段版)' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-房间表(五阶段版)' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_room
@@ -510,7 +510,7 @@ CREATE TABLE `team_vote`  (
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_room_user_vote`(`room_code` ASC, `username` ASC) USING BTREE,
   INDEX `fk_vote_room`(`room_code` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-指认投票表(可改票)' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '组队探案-指认投票表(可改票)' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of team_vote
@@ -527,7 +527,7 @@ CREATE TABLE `user`  (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '入籍时间',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_username`(`username` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 19 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '魅影神捕用户表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 20 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '魅影神捕用户表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user
@@ -547,5 +547,6 @@ INSERT INTO `user` VALUES (15, 'zk_verify_01', '9502e2520fb3f8c6780026fc7071875b
 INSERT INTO `user` VALUES (16, '9999', 'bd4a5d3f1236d9dabc31584d9c1662a1f4c06ddf29fa29cfc5db5b5a7f9d3949', '2026-11-18 08:46:01');
 INSERT INTO `user` VALUES (17, '34567', '9f94a764ecd91d0f9b5a56e3725d2044de09acdd4a1a53106e0ab591e89c0618', '2026-11-20 15:54:13');
 INSERT INTO `user` VALUES (18, '6789', '758152a0f60fc6cb2fb75c675d04482d52cdbda041aae9f96b6afcebd2976de6', '2026-11-20 16:11:43');
+INSERT INTO `user` VALUES (19, '5656', 'b90416c3823fad184cf1e5ecd79c9917ee8fcc3c585b0cb97b7f041e47c345df', '2026-11-27 15:38:49');
 
 SET FOREIGN_KEY_CHECKS = 1;

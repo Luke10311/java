@@ -144,7 +144,6 @@ const props = defineProps({
 })
 
 const router = useRouter()
-const route = useRoute()
 
 const detail = ref(null)
 const errMsg = ref('')
