@@ -102,6 +102,7 @@ const current = computed(() => props.active || route.meta?.nav || 'home')
 const MENUS = [
   { key: 'home', label: '首页', path: '/' },
   { key: 'series', label: '剧集', path: '/series' },
+  { key: 'games', label: '小游戏', path: '/games' },
   { key: 'case', label: '案卷', path: '/cases' },
   { key: 'relations', label: '人物关系', path: '/relations' },
   { key: 'likes', label: '我的喜欢', path: '/likes' },

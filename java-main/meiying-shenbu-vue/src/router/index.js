@@ -12,6 +12,11 @@ import AboutView from '../views/AboutView.vue'
 import RelationsView from '../views/RelationsView.vue'
 import AdminLoginView from '../views/AdminLoginView.vue'
 import AdminView from '../views/AdminView.vue'
+import GamesView from '../views/games/GamesView.vue'
+import Game2048View from '../views/games/Game2048View.vue'
+import SuikaView from '../views/games/SuikaView.vue'
+import SheepView from '../views/games/SheepView.vue'
+import JumpView from '../views/games/JumpView.vue'
 import { isAdminLoggedIn } from '../store/admin'
 
 /**
@@ -24,6 +29,7 @@ import { isAdminLoggedIn } from '../store/admin'
  *   /cases        我的案卷（首页「加入案卷」收藏的剧集）
  *   /rank         悬案榜（完整榜单）
  *   /about        关于本站
+ *   /games        探案小游戏大厅（2048 / 合成大西瓜 / 羊了个羊 / 跳一跳）
  *   /login        登录 / 注册
  *
  * 后台（导航栏右侧「后台管理系统」按钮进来）：
@@ -88,6 +94,37 @@ const routes = [
     name: 'about',
     component: AboutView,
     meta: { title: '魅影神捕 · 关于', nav: 'about' }
+  },
+  // 探案小游戏：大厅 + 四款网红小游戏，纯前端玩法，分数存本机 localStorage
+  {
+    path: '/games',
+    name: 'games',
+    component: GamesView,
+    meta: { title: '魅影神捕 · 探案小游戏', nav: 'games' }
+  },
+  {
+    path: '/games/2048',
+    name: 'game-2048',
+    component: Game2048View,
+    meta: { title: '卷宗 2048 · 魅影神捕', nav: 'games' }
+  },
+  {
+    path: '/games/suika',
+    name: 'game-suika',
+    component: SuikaView,
+    meta: { title: '合成大西瓜 · 魅影神捕', nav: 'games' }
+  },
+  {
+    path: '/games/sheep',
+    name: 'game-sheep',
+    component: SheepView,
+    meta: { title: '羊了个羊 · 魅影神捕', nav: 'games' }
+  },
+  {
+    path: '/games/jump',
+    name: 'game-jump',
+    component: JumpView,
+    meta: { title: '夜巡跳一跳 · 魅影神捕', nav: 'games' }
   },
   {
     path: '/relations',
